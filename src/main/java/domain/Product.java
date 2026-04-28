@@ -4,10 +4,10 @@ import java.util.Objects;
 
 public class Product {
     private String name;
-    private double id;
+    private int id;
     private long cents;
 
-    public Product(String name, double id, long cents) {
+    public Product(String name, int id, long cents) {
         this.name = name;
         this.id = id;
         this.cents = cents;
@@ -25,7 +25,7 @@ public class Product {
         return id;
     }
 
-    public void setId(double id) {
+    public void setId(int id) {
         this.id = id;
     }
 
