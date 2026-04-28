@@ -23,6 +23,11 @@ public class InventoryService {
             return false;
         }
 
+        if (batch.items().size() > 100) {
+            logger.error("batch is too many items");
+            return false;
+        }
+
         batch.items().forEach(repo::save);
         logger.info("batch saved");
         return true;
