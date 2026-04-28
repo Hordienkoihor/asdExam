@@ -21,7 +21,7 @@ public class Product {
         this.name = name;
     }
 
-    public double getId() {
+    public int getId() {
         return id;
     }
 

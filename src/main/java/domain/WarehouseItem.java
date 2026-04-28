@@ -5,7 +5,7 @@ import java.util.Objects;
 public class WarehouseItem extends Product {
     private int shelfNumber;
 
-    public WarehouseItem(String name, double id, long cents, int shelfNumber) {
+    public WarehouseItem(String name, int id, long cents, int shelfNumber) {
         super(name, id, cents);
         this.shelfNumber = shelfNumber;
     }

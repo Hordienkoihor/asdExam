@@ -21,21 +21,21 @@ public class WarehouseItemRepository implements Repository<WarehouseItem> {
 
     @Override
     public void save(WarehouseItem item) {
-//        items.put(item.getId(), item);
+        items.put(item.getId(), item);
     }
 
     @Override
     public void delete(WarehouseItem item) {
-
+        this.items.remove(item.getId());
     }
 
     @Override
     public void deleteById(int id) {
-
+        this.items.remove(id);
     }
 
     @Override
     public void getItemById(int id) {
-
+        this.items.get(id);
     }
 }
