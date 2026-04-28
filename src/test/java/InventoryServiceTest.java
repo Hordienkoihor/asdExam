@@ -1,5 +1,8 @@
+import domain.WarehouseItem;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import repository.WarehouseItemRepository;
 import service.InventoryService;
 
 @DisplayName("Inventory Service Testing")
@@ -7,10 +10,25 @@ public class InventoryServiceTest {
     private final InventoryService inventoryService;
 
     public InventoryServiceTest() {
-        inventoryService = null;
+        this.inventoryService = new InventoryService(new WarehouseItemRepository());
     }
 
-    @BeforeEach
-    void setUp() {
+    @DisplayName("Positive addition test")
+    @Test
+    public void addItem() {
+        WarehouseItem item = new WarehouseItem("Milo", 1, 100, 2);
+
+
+        org.junit.jupiter.api.Assertions.assertTrue(inventoryService.add(item));
     }
+
+    @DisplayName("Nedative addition test")
+    @Test
+    public void addItemNegative() {
+        WarehouseItem item =null;
+
+        org.junit.jupiter.api.Assertions.assertFalse(inventoryService.add(item));
+    }
+
+
 }

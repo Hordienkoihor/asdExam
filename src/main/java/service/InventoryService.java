@@ -17,24 +17,26 @@ public class InventoryService {
         logger.info("InventoryService instantiated");
     }
 
-    public void addBatch(Batch<WarehouseItem> batch) {
+    public boolean addBatch(Batch<WarehouseItem> batch) {
         if (batch == null) {
             logger.error("batch is null");
-            return;
+            return false;
         }
 
         batch.items().forEach(repo::save);
         logger.info("batch saved");
+        return true;
     }
 
-    public void add(WarehouseItem item) {
+    public boolean add(WarehouseItem item) {
         if (item == null) {
             logger.error("Cannot add null WarehouseItem");
-            return;
+            return false;
         }
 
         repo.save(item);
         logger.info("WarehouseItem with id: {} added", item.getId());
+        return true;
     }
 
     public void delete(WarehouseItem item) {
