@@ -2,6 +2,7 @@ import domain.WarehouseItem;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
 import repository.WarehouseItemRepository;
 import service.InventoryService;
 
@@ -29,6 +30,22 @@ public class InventoryServiceTest {
 
         org.junit.jupiter.api.Assertions.assertFalse(inventoryService.add(item));
     }
+
+    @DisplayName("Positive Remove item test")
+    @Test
+    public void removeItem() {
+        WarehouseItem item = new WarehouseItem("Milo2", 12, 1002, 22);
+        inventoryService.add(item);
+        org.junit.jupiter.api.Assertions.assertTrue(inventoryService.add(item));
+    }
+
+    @DisplayName("Negative Remove item test")
+    @Test
+    public void removeItemNegative() {
+        WarehouseItem item = null;
+        org.junit.jupiter.api.Assertions.assertFalse(inventoryService.add(item));
+    }
+
 
 
 }

@@ -39,14 +39,15 @@ public class InventoryService {
         return true;
     }
 
-    public void delete(WarehouseItem item) {
+    public boolean delete(WarehouseItem item) {
         if (item == null) {
             logger.error("Cannot delete null WarehouseItem");
-            return;
+            return false;
         }
 
         repo.delete(item);
         logger.info("WarehouseItem with id: {} deleted", item.getId());
+        return true;
     }
 
 
