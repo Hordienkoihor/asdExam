@@ -24,6 +24,7 @@ public class InventoryService {
         }
 
         batch.items().forEach(repo::save);
+        logger.info("batch saved");
     }
 
     public void add(WarehouseItem item) {
@@ -33,6 +34,17 @@ public class InventoryService {
         }
 
         repo.save(item);
+        logger.info("WarehouseItem with id: {} added", item.getId());
+    }
+
+    public void delete(WarehouseItem item) {
+        if (item == null) {
+            logger.error("Cannot delete null WarehouseItem");
+            return;
+        }
+
+        repo.delete(item);
+        logger.info("WarehouseItem with id: {} deleted", item.getId());
     }
 
 
